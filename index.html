@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RideEase — Bus Booking</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ========== LOADING SCREEN ========== -->
+<div id="loader" class="loader-wrap">
+  <div class="loader-logo">
+    <i class="fas fa-bus-alt"></i>
+    <span>RideEase</span>
+  </div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" onclick="showPage('home')">
+      <i class="fas fa-bus-alt"></i>
+      <span>RideEase</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
+      <li><a href="#" onclick="showPage('results')" class="nav-link">Buses</a></li>
+      <li><a href="#" onclick="showPage('offers')" class="nav-link">Offers</a></li>
+      <li><a href="#" onclick="showPage('login')" class="nav-link">Login</a></li>
+      <li><a href="#contact" onclick="showPage('home')" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn-ghost" onclick="showPage('login')">Sign In</a>
+      <a href="#" class="btn-primary" onclick="showPage('register')">Register</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1600&auto=format&fit=crop&q=80" alt="Bus travel" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-star"></i> India's Most Trusted Bus Platform</div>
+      <h1 class="hero-title">Travel Smarter,<br /><span class="gradient-text">Arrive Happier.</span></h1>
+      <p class="hero-sub">Book intercity buses across 5,000+ routes with live seat selection, instant e-tickets, and 24/7 support.</p>
+
+      <div class="search-card glass-card">
+        <div class="search-grid">
+          <div class="search-field">
+            <label><i class="fas fa-map-marker-alt"></i> From</label>
+            <select id="fromCity">
+              <option value="">Select City</option>
+              <option>Chennai</option><option>Coimbatore</option><option>Madurai</option>
+              <option>Trichy</option><option>Salem</option><option>Tirunelveli</option>
+              <option>Vellore</option><option>Erode</option><option>Bangalore</option>
+              <option>Hyderabad</option><option>Mumbai</option><option>Delhi</option>
+              <option>Pune</option><option>Kochi</option><option>Mysore</option>
+              <option>Pondicherry</option><option>Thanjavur</option><option>Tiruppur</option>
+            </select>
+          </div>
+          <button class="swap-btn" onclick="swapCities()" title="Swap"><i class="fas fa-exchange-alt"></i></button>
+          <div class="search-field">
+            <label><i class="fas fa-map-pin"></i> To</label>
+            <select id="toCity">
+              <option value="">Select City</option>
+              <option>Chennai</option><option>Coimbatore</option><option>Madurai</option>
+              <option>Trichy</option><option>Salem</option><option>Tirunelveli</option>
+              <option>Vellore</option><option>Erode</option><option>Bangalore</option>
+              <option>Hyderabad</option><option>Mumbai</option><option>Delhi</option>
+              <option>Pune</option><option>Kochi</option><option>Mysore</option>
+              <option>Pondicherry</option><option>Thanjavur</option><option>Tiruppur</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label><i class="fas fa-calendar-alt"></i> Journey Date</label>
+            <input type="date" id="journeyDate" />
+          </div>
+          <button class="search-btn" onclick="searchBuses()">
+            <i class="fas fa-search"></i> Search Buses
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">5,000+</span><span class="stat-label">Routes</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">2M+</span><span class="stat-label">Happy Travellers</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Bus Operators</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER BANNER -->
+  <section class="offer-banner">
+    <div class="offer-inner">
+      <div class="offer-icon"><i class="fas fa-tag"></i></div>
+      <div class="offer-text">
+        <strong>🎉 First Booking Offer</strong>
+        <span>Get <em>25% OFF</em> on your first bus booking. Use code <strong>FIRST25</strong></span>
+      </div>
+      <button class="offer-cta" onclick="showPage('offers')">Grab Deal <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+  <!-- POPULAR ROUTES -->
+  <section class="section" id="routes">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Popular Routes</span>
+        <h2>Where Are You Headed?</h2>
+        <p>Top routes booked by travellers this week</p>
+      </div>
+      <div class="routes-grid" id="routesGrid"></div>
+    </div>
+  </section>
+
+  <!-- PREMIUM BUSES -->
+  <section class="section bg-dark" id="premium">
+    <div class="container">
+      <div class="section-header light">
+        <span class="eyebrow">Premium Fleet</span>
+        <h2>Luxury On Every Mile</h2>
+        <p>Volvo, Mercedes, and Multi-Axle coaches with full amenities</p>
+      </div>
+      <div class="bus-grid" id="premiumBusGrid"></div>
+    </div>
+  </section>
+
+  <!-- BUDGET BUSES -->
+  <section class="section" id="budget">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Budget Picks</span>
+        <h2>Comfort at Every Price</h2>
+        <p>Reliable buses that deliver value without compromise</p>
+      </div>
+      <div class="bus-grid" id="budgetBusGrid"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section bg-tint" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Customer Reviews</span>
+        <h2>Trusted by Millions</h2>
+        <p>Real experiences from real travellers</p>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><i class="fas fa-bus-alt"></i> RideEase</div>
+          <p>India's smartest bus booking platform. Safe rides, real-time tracking, and 24/7 assistance across 5,000+ routes.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('results')">Search Buses</a></li>
+            <li><a href="#" onclick="showPage('offers')">Offers</a></li>
+            <li><a href="#" onclick="showPage('login')">Login</a></li>
+            <li><a href="#" onclick="showPage('register')">Register</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Routes</h4>
+          <ul>
+            <li><a href="#">Chennai → Bangalore</a></li>
+            <li><a href="#">Coimbatore → Chennai</a></li>
+            <li><a href="#">Madurai → Trichy</a></li>
+            <li><a href="#">Hyderabad → Mumbai</a></li>
+            <li><a href="#">Delhi → Jaipur</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-phone"></i> 1800-123-4567 (Toll Free)</li>
+            <li><i class="fas fa-envelope"></i> support@rideease.in</li>
+            <li><i class="fas fa-map-marker-alt"></i> 12, Anna Salai, Chennai – 600 002</li>
+            <li><i class="fas fa-clock"></i> Mon–Sun: 6AM – 11PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 RideEase Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== SEARCH RESULTS PAGE ========== -->
+<div id="page-results" class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-nav">
+        <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back</button>
+        <div class="route-pill" id="resultsRouteLabel">Chennai → Bangalore</div>
+        <div class="result-meta" id="resultsMeta">6 buses found</div>
+      </div>
+      <div class="results-filter-bar">
+        <div class="filter-group">
+          <label>Bus Type</label>
+          <select id="filterType" onchange="applyFilters()">
+            <option value="all">All Types</option>
+            <option value="AC Sleeper">AC Sleeper</option>
+            <option value="Non-AC Sleeper">Non-AC Sleeper</option>
+            <option value="Volvo AC">Volvo AC</option>
+            <option value="Seater">Seater</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sort By</label>
+          <select id="filterSort" onchange="applyFilters()">
+            <option value="price">Price: Low to High</option>
+            <option value="duration">Duration</option>
+            <option value="departure">Departure</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Departure</label>
+          <select id="filterDep" onchange="applyFilters()">
+            <option value="all">Any Time</option>
+            <option value="morning">Morning (6am–12pm)</option>
+            <option value="afternoon">Afternoon (12pm–6pm)</option>
+            <option value="evening">Evening (6pm–12am)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container results-body">
+    <div class="bus-results" id="busResultsList"></div>
+  </div>
+</div>
+
+<!-- ========== SEAT SELECTION PAGE ========== -->
+<div id="page-seats" class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-nav">
+        <button class="back-btn" onclick="showPage('results')"><i class="fas fa-arrow-left"></i> Back to Results</button>
+        <div class="route-pill" id="seatsBusName">Bus Name</div>
+      </div>
+    </div>
+  </div>
+  <div class="container seats-layout">
+    <div class="seats-panel">
+      <div class="seats-info glass-card">
+        <div class="bus-detail-header" id="seatBusHeader"></div>
+        <div class="seat-legend">
+          <span class="leg available"><i class="fas fa-square"></i> Available</span>
+          <span class="leg booked"><i class="fas fa-square"></i> Booked</span>
+          <span class="leg selected"><i class="fas fa-square"></i> Selected</span>
+        </div>
+        <div class="deck-label">Lower Deck</div>
+        <div class="seat-grid" id="lowerDeck"></div>
+        <div class="deck-label" id="upperDeckLabel">Upper Deck</div>
+        <div class="seat-grid" id="upperDeck"></div>
+      </div>
+    </div>
+    <div class="booking-summary glass-card" id="bookingSummary">
+      <h3>Booking Summary</h3>
+      <div class="summary-row"><span>Bus</span><span id="sumBus">—</span></div>
+      <div class="summary-row"><span>Route</span><span id="sumRoute">—</span></div>
+      <div class="summary-row"><span>Date</span><span id="sumDate">—</span></div>
+      <div class="summary-row"><span>Departure</span><span id="sumDep">—</span></div>
+      <div class="summary-row"><span>Seat(s)</span><span id="sumSeats">None</span></div>
+      <div class="summary-row"><span>Fare/Seat</span><span id="sumFare">₹0</span></div>
+      <div class="summary-divider"></div>
+      <div class="summary-row total"><span>Total Fare</span><span id="sumTotal">₹0</span></div>
+      <div class="coupon-row">
+        <input type="text" id="couponCode" placeholder="Coupon Code" />
+        <button onclick="applyCoupon()">Apply</button>
+      </div>
+      <div class="coupon-msg" id="couponMsg"></div>
+      <button class="btn-primary full-btn" onclick="proceedBooking()">Proceed to Booking <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div id="page-login" class="page auth-page">
+  <div class="auth-bg">
+    <img src="https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=1200&auto=format&fit=crop&q=70" alt="bg" />
+    <div class="auth-overlay"></div>
+  </div>
+  <div class="auth-container">
+    <div class="auth-card glass-card">
+      <div class="auth-logo"><i class="fas fa-bus-alt"></i> RideEase</div>
+      <h2>Welcome Back</h2>
+      <p class="auth-sub">Sign in to manage your bookings</p>
+      <div class="form-group">
+        <label><i class="fas fa-mobile-alt"></i> Mobile Number</label>
+        <input type="tel" id="loginMobile" placeholder="10-digit mobile number" maxlength="10" />
+        <span class="field-err" id="loginMobileErr"></span>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="loginPass" placeholder="Enter password" />
+          <button class="toggle-pass" onclick="togglePass('loginPass',this)"><i class="fas fa-eye"></i></button>
+        </div>
+        <span class="field-err" id="loginPassErr"></span>
+      </div>
+      <div class="form-row">
+        <label class="check-label"><input type="checkbox" id="rememberMe" /> Remember Me</label>
+        <a href="#" class="link-sm">Forgot Password?</a>
+      </div>
+      <button class="btn-primary full-btn" onclick="validateLogin()">Login <i class="fas fa-sign-in-alt"></i></button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register')">Sign Up</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== REGISTER PAGE ========== -->
+<div id="page-register" class="page auth-page">
+  <div class="auth-bg">
+    <img src="https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=1200&auto=format&fit=crop&q=70" alt="bg" />
+    <div class="auth-overlay"></div>
+  </div>
+  <div class="auth-container">
+    <div class="auth-card glass-card">
+      <div class="auth-logo"><i class="fas fa-bus-alt"></i> RideEase</div>
+      <h2>Create Account</h2>
+      <p class="auth-sub">Join 2 million+ travellers on RideEase</p>
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" id="regName" placeholder="Your full name" />
+        <span class="field-err" id="regNameErr"></span>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="regEmail" placeholder="you@email.com" />
+        <span class="field-err" id="regEmailErr"></span>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-mobile-alt"></i> Mobile Number</label>
+        <input type="tel" id="regMobile" placeholder="10-digit mobile number" maxlength="10" />
+        <span class="field-err" id="regMobileErr"></span>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="regPass" placeholder="Min. 8 characters" />
+          <button class="toggle-pass" onclick="togglePass('regPass',this)"><i class="fas fa-eye"></i></button>
+        </div>
+        <span class="field-err" id="regPassErr"></span>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Confirm Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="regConfirmPass" placeholder="Repeat password" />
+          <button class="toggle-pass" onclick="togglePass('regConfirmPass',this)"><i class="fas fa-eye"></i></button>
+        </div>
+        <span class="field-err" id="regConfirmPassErr"></span>
+      </div>
+      <button class="btn-primary full-btn" onclick="validateRegister()">Create Account <i class="fas fa-user-plus"></i></button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Sign In</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== OFFERS PAGE ========== -->
+<div id="page-offers" class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-nav">
+        <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back</button>
+        <div class="route-pill">Exclusive Offers</div>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem;">
+    <div class="section-header" style="margin-bottom:2.5rem;">
+      <span class="eyebrow">Limited Time</span>
+      <h2>Deals Made for You</h2>
+      <p>Apply coupons at checkout to unlock savings instantly</p>
+    </div>
+    <div class="offers-grid" id="offersGrid"></div>
+  </div>
+</div>
+
+<!-- ========== BOOKING CONFIRMATION PAGE ========== -->
+<div id="page-confirm" class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-nav">
+        <button class="back-btn" onclick="showPage('seats')"><i class="fas fa-arrow-left"></i> Back</button>
+        <div class="route-pill">Booking Confirmation</div>
+      </div>
+    </div>
+  </div>
+  <div class="container confirm-body">
+    <div class="confirm-card glass-card" id="confirmCard">
+      <div class="confirm-icon"><i class="fas fa-ticket-alt"></i></div>
+      <h2>Review Your Booking</h2>
+
+      <div class="confirm-section">
+        <h4><i class="fas fa-user"></i> Passenger Details</h4>
+        <div class="confirm-row"><span>Name</span><input type="text" id="passengerName" placeholder="Full Name" /></div>
+        <div class="confirm-row"><span>Mobile</span><input type="tel" id="passengerMobile" placeholder="Mobile Number" maxlength="10" /></div>
+        <div class="confirm-row"><span>Email</span><input type="email" id="passengerEmail" placeholder="Email (for e-ticket)" /></div>
+        <div class="confirm-row"><span>Age</span><input type="number" id="passengerAge" placeholder="Age" min="1" max="120" /></div>
+        <div class="confirm-row"><span>Gender</span>
+          <select id="passengerGender">
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="confirm-section" id="confirmBusDetails"></div>
+      <div class="confirm-section" id="confirmFareDetails"></div>
+
+      <button class="btn-primary full-btn" onclick="confirmBooking()">Confirm Booking <i class="fas fa-check-circle"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SUCCESS MODAL ========== -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box glass-card">
+    <div class="modal-icon success"><i class="fas fa-check-circle"></i></div>
+    <h2>Booking Confirmed! 🎉</h2>
+    <p id="modalMsg">Your ticket has been booked successfully.</p>
+    <div class="pnr-box"><span>PNR No.</span><strong id="pnrNumber">—</strong></div>
+    <p class="modal-note">E-ticket will be sent to your registered email & mobile.</p>
+    <button class="btn-primary" onclick="closeModal()">Back to Home</button>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
